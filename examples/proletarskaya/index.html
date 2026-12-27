@@ -18,7 +18,13 @@
 :root { --c-canvas: #191D22; --c-surface: #252b32; --c-ink: #EDEFF2; --c-ink-soft: #b9c3cf; --c-accent: #FFC928; --c-accent-ink: #191D22; --c-accent-deep: #FFC928; --f-display: "Unbounded", "Arial Black", system-ui, sans-serif; --f-text: "Manrope", "Segoe UI", system-ui, sans-serif; --h1k: 0.8; }
 @media(max-width:600px){.s-bar__brand{min-width:0;font-size:clamp(10px,2.9vw,14px);white-space:normal;overflow-wrap:anywhere}.s-board__title,.s-promises h3{overflow-wrap:anywhere}.s-hero h1{font-size:clamp(22px,6.6vw,36px)}.s-hero__photo{display:block!important;max-width:100%;margin:16px 0}.s-hero__photo img{width:100%;height:auto;max-height:195px;display:block}} .s-lead{opacity:1!important}</style>
 <link rel="stylesheet" href="style-prod.css">
-<style>dialog{max-width:min(88vw,430px);padding:30px;border:0;border-radius:20px;font:18px/1.5 system-ui}dialog::backdrop{background:#0009}dialog h2{font:700 24px system-ui}.s-hero__photo img{object-fit:cover;background:#191D22}.s-hero__photo{border-radius:16px}h1,h2,.s-brand{overflow-wrap:anywhere}</style><style>@media(max-width:370px){.s-hero__text,.s-hero__widget{min-width:0}.s-hero h1{font-size:23px!important}.s-widget__title{font-size:18px!important}}</style></head>
+<style>dialog{max-width:min(88vw,430px);padding:30px;border:0;border-radius:20px;font:18px/1.5 system-ui}dialog::backdrop{background:#0009}dialog h2{font:700 24px system-ui}.s-hero__photo img{object-fit:cover;background:#191D22}.s-hero__photo{border-radius:16px}h1,h2,.s-brand{overflow-wrap:anywhere}</style><style>@media(max-width:370px){.s-hero__text,.s-hero__widget{min-width:0}.s-hero h1{font-size:23px!important}.s-widget__title{font-size:18px!important}}</style><style id="mem-navigation-fix">
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+.mem-backtop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:24px;z-index:200;display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 15px;border-radius:999px;border:1px solid #d5dad6;background:#fff;color:#1b3529;box-shadow:0 6px 24px #0002;font:600 13px/1.15 system-ui,sans-serif;cursor:pointer}
+.mem-backtop[hidden]{display:none!important}.mem-backtop:focus-visible{outline:2px solid #167950;outline-offset:3px}
+@media(max-width:759px){.mem-backtop{bottom:calc(88px + env(safe-area-inset-bottom));right:12px;padding:9px 13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+</style><style>header.s-bar{position:sticky;top:0;z-index:100}</style></head>
 <body class="s-prod" id="top" data-wa="" data-tg="" data-max="">
 <header class="s-bar" data-s-bar>
   <a class="s-bar__brand" href="#top"><i aria-hidden="true"></i>Шиномонтаж</a>
@@ -111,5 +117,5 @@
 <footer class="s-foot"><p>Шиномонтаж · Тула</p><p>Учебный макет · заявки не отправляются</p></footer>
 <nav class="s-dock" aria-label="Быстрая связь"><a class="s-btn" href="#widget">Выбрать время</a><a class="s-btn s-btn--ghost" href="#demo" data-demo>Позвонить</a></nav>
 <script src="style.js" defer></script>
-<dialog id="demo"><h2>Учебная демоверсия</h2><p>Запись не создана. Данные не отправлены.</p><button class="s-btn" onclick="this.closest('dialog').close()">Понятно</button></dialog><script>document.addEventListener('click',e=>{if(e.target.closest('[data-s-msg],[data-demo]')){e.preventDefault();e.stopImmediatePropagation();document.querySelector('#demo').showModal()}},true)</script></body>
+<dialog id="demo"><h2>Учебная демоверсия</h2><p>Запись не создана. Данные не отправлены.</p><button class="s-btn" onclick="this.closest('dialog').close()">Понятно</button></dialog><script>document.addEventListener('click',e=>{if(e.target.closest('[data-s-msg],[data-demo]')){e.preventDefault();e.stopImmediatePropagation();document.querySelector('#demo').showModal()}},true)</script><button type="button" class="mem-backtop" hidden aria-label="Вернуться к началу страницы" title="Вернуться к началу страницы">↑ Наверх</button><script>(()=>{const b=document.querySelector(".mem-backtop");const show=()=>b.hidden=window.scrollY<420;window.addEventListener("scroll",show,{passive:true});b.addEventListener("click",()=>window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"}));show()})();</script></body>
 </html>
